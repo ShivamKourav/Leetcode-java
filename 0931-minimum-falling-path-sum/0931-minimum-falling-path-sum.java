@@ -14,8 +14,7 @@ class Solution {
         return ans;
     }
 
-    public int solve(int i, int j, int[][] matrix,
-                     int[][] dp, boolean[][] visited) {
+    public int solve(int i, int j, int[][] matrix, int[][] dp, boolean[][] visited) {
 
         int n = matrix.length;
 
