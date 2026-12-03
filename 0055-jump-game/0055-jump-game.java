@@ -1,4 +1,3 @@
-
 class Solution {
     public boolean canJump(int[] nums) {
         int maxReach = 0;
@@ -7,10 +6,8 @@ class Solution {
             if (i > maxReach) {
                 return false;
             }
-
             maxReach = Math.max(maxReach, i + nums[i]);
         }
-
         return true;
     }
 }
