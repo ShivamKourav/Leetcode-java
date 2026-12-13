@@ -1,23 +1,21 @@
 class Solution {
-    public int trap(int[] height) {
-        int n = height.length;
+    public int trap(int[] h) {
+        int l = 0, r = h.length - 1;
+        int lmax = 0, rmax = 0, water = 0;
 
-        int[] leftmax = new int[n];
-        int[] rightmax = new int[n];
+        while (l < r) {
+            lmax = Math.max(lmax, h[l]);
+            rmax = Math.max(rmax, h[r]);
 
-        leftmax[0] = height[0];
-        rightmax[n - 1] = height[n - 1];
-        
-        for (int i = 1; i < n; i++) {
-            leftmax[i] = Math.max(height[i], leftmax[i - 1]);
+            if (lmax < rmax) {
+                water += lmax - h[l];
+                l++;
+            } else {
+                water += rmax - h[r];
+                r--;
+            }
         }
-        for (int i = n - 2; i >= 0; i--) {
-            rightmax[i] = Math.max(height[i], rightmax[i + 1]);
-        }
-        int water = 0;
-        for (int i = 0; i < n; i++) {
-            water += Math.min(leftmax[i], rightmax[i]) - height[i];
-        }
+
         return water;
     }
 }
