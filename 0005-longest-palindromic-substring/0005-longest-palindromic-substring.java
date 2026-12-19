@@ -1,34 +1,28 @@
 class Solution {
     public String longestPalindrome(String s) {
-        int n = s.length();
-
-        boolean[][] dp = new boolean[n][n];
-
-        int start = 0;
-        int maxLen = 1;
-
-        for(int i = 0; i < n; i++) {
-            dp[i][i] = true;
-        }
-
-        for(int len = 2; len <= n; len++) {
-            for(int i = 0; i <= n-len; i++) {
-
-                int j = i + len - 1;
-
-                if(s.charAt(i) == s.charAt(j)) {
-
-                    if(len == 2 || dp[i+1][j-1]) {
-                        dp[i][j] = true;
-
-                        if(len > maxLen) {
-                            maxLen = len;
-                            start = i;
-                        }
-                    }
+        String ans = "";
+        for(int i = 0; i < s.length(); i++) {
+            int left = i;
+            int right = i + 1;
+            while(left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+                String str = s.substring(left, right + 1);
+                if(str.length() > ans.length()) {
+                    ans = str;
                 }
+                left--;
+                right++;
+            }
+            left = i;
+            right = i;
+            while(left >= 0 && right < s.length() && s.charAt(left) == s.charAt(right)) {
+                String str = s.substring(left, right + 1);
+                if(str.length() > ans.length()) {
+                    ans = str;
+                }
+                left--;
+                right++;
             }
         }
-        return s.substring(start, start + maxLen);
+        return ans;
     }
 }
