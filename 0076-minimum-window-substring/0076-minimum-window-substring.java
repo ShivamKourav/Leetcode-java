@@ -40,7 +40,11 @@ class Solution {
             }
         }
 
-        return minlen == Integer.MAX_VALUE ? "" :
-               s.substring(start, start + minlen);
+        if(minlen == Integer.MAX_VALUE) {
+            return "";
+        }
+        else{
+            return s.substring(start, start + minlen);
+        }
     }
 }
