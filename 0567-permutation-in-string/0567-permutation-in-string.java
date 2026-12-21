@@ -18,7 +18,7 @@ class Solution {
                 return true;
             }
 
-            if(i + n < m) {
+            else if(i + n < m) {
                 win[s2.charAt(i) - 'a']--;
                 win[s2.charAt(i + n) - 'a']++;
             }
